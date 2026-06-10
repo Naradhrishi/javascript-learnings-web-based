@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1><center>MAP - FILTER - REDUCE</center></h1>
+    <p><center>open console to view the result of press F12 key</center></p>
+
+
+
+    <script>
+        //---------- MAP, FILTER, REDUCE ------------
+        // N.B - They only works on array if u need to wanna apply these functions on any other data structure then
+        // you need to covert those data structure to the array then only you can apply MAP, FILTER , REDUCE then covert back to the same
+
+        // -------MAP-------
+
+        const arr = [1,2,3,4,5];
+        let squared = arr.map((num) => { return num * num});
+        console.log(squared);
+
+
+        // -------LEARNINGS-------
+        // Remove the curly braces (Implicit Return)The cleanest fix is to remove the curly braces 
+        // and the parentheses around num. When an arrow function is a single line without curly braces,
+        // it automatically returns the result.
+
+        // as i have used return statement here in my map function so it works fine right now
+
+
+        //--------- FILTER ----------
+        
+        //filter method filter out specific elements are per condition given
+
+        // const numbers = [3,54,67,8,9,23,12,54,87];
+        // const evenNumbers = numbers.filter((num)=>{
+        //     if(num % 2 == 0){
+        //     return num;
+        // }});
+        // console.log(evenNumbers);
+
+        //  ----- SHORT HAND ARROW FUNCTION IMPLICIT RETURN STYLE ------
+
+        const numbers = [3,54,67,8,9,23,12,54,87];
+        const evenNumbers = numbers.filter(num => num%2 === 0);
+        console.log(evenNumbers);
+
+
+        //----------- REDUCE --------------
+
+        // it reduce to single value based on the operation you do on the array elements
+
+        const primes = [2,3,5,7,11,13,17];
+        const primeSum = primes.reduce((sum, primeNum) => sum + primeNum, 0);
+        console.log(primeSum);
+
+
+
+
+    </script>
+</body>
+</html>
