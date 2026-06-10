@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <div id="mydiv">
+        <input type="text" id="ip-box">
+        <p id="text" style="color:red"></p>  
+   </div>
+    
+
+
+   <script>
+    // Debouncing is little bit different , it is basically used in google search where it makes a call/update something or fetch something
+    // once the user stop doing some event for specific ideal time as per business need 
+    // as in this code i have implemented a debouncing system where i am clearing timer once user continue to input otherwise if he cross the specific ideal time then make an api call
+    
+
+
+    let input = document.getElementById("ip-box");
+    let txt = document.getElementById("text");
+    
+
+    let idealTime = 500;
+    let APICallCount = 0;
+    let timer = null;
+
+    function makeAPICall(){
+        APICallCount++;
+        txt.innerText = `called ${APICallCount} times`
+    }
+    
+    function startTimer(){
+        timer = setTimeout(makeAPICall, idealTime);
+        
+    }
+
+    input.addEventListener("input", (e)=>{
+        // allow typing and the moment stop typing start timer if it passed ideal time then make an api call here
+        if(timer){
+            clearTimeout(timer);
+        }
+        startTimer();
+
+    });
+    
+
+   </script>
+</body>
+</html>

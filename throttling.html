@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <div id="mydiv">
+        <button id="btn">click me</button>  
+        <p id="text" style="color:red"></p>  
+   </div>
+    
+
+
+   <script>
+
+    // Throttling means update the count/anything immediately and then block the even for next few Constant time sec 
+    // so once even occur update immediately and then block fo 2 sec and in between ignore all events and allow next update/ call after block time finishes
+    
+    let btn = document.getElementById("btn");
+    let txt = document.getElementById("text");
+    let times = 0;
+
+    isWaiting = false;
+
+    function timeBlocker(){
+        isWaiting = true;
+    }
+
+    function updateCount(task){
+        times++;
+        txt.innerText = `Clicked ${times}\n`;
+        
+
+    };
+    
+    btn.addEventListener("click", (e)=>{
+
+        if(!isWaiting){
+            timeBlocker();
+            updateCount();
+            setTimeout(()=>{
+                isWaiting = false;
+            }, 2000); 
+        }else{
+            return;
+        }
+
+    });
+    
+
+   </script>
+</body>
+</html>
