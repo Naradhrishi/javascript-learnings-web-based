@@ -1,0 +1,87 @@
+window is the Global object everything comes under it in client side...
+
+window
+├── BOM (Browser Object Model) - stuff about the browser itself
+│   ├── navigator
+│   │   ├── geolocation
+│   │   ├── clipboard
+│   │   ├── serviceWorker
+│   │   ├── userAgent
+│   │   └── mediaDevices
+│   ├── location
+│   │   ├── href
+│   │   ├── pathname
+│   │   ├── search
+│   │   ├── hash
+│   │   └── reload()
+│   ├── history
+│   │   ├── back()
+│   │   ├── forward()
+│   │   ├── pushState()
+│   │   └── replaceState()
+│   ├── screen
+│   │   ├── width
+│   │   ├── height
+│   │   ├── availWidth
+│   │   └── availHeight
+│   ├── localStorage
+│   ├── sessionStorage
+│   ├── indexedDB
+│   ├── console
+│   ├── performance
+│   ├── crypto
+│   ├── fetch()
+│   ├── setTimeout()
+│   ├── setInterval()
+│   ├── alert()
+│   ├── confirm()
+│   └── prompt()
+│
+├── DOM (Document Object Model) - stuff about the page content
+│   └── document
+│       ├── documentElement  →  <html>
+│       │   └── body  →  <body>
+│       │       ├── childNodes
+│       │       ├── children
+│       │       └── querySelector()
+│       ├── head  →  <head>
+│       │   ├── title
+│       │   ├── meta tags
+│       │   └── link tags
+│       ├── getElementById()
+│       ├── querySelector()
+│       ├── querySelectorAll()
+│       ├── createElement()
+│       ├── forms[]
+│       ├── images[]
+│       ├── links[]
+│       ├── cookie
+│       └── addEventListener()
+│
+└── Web APIs - major "folders" also hanging off window
+    ├── EventTarget
+    │   └── Node
+    │       ├── Element
+    │       │   ├── HTMLElement
+    │       │   │   ├── HTMLDivElement
+    │       │   │   ├── HTMLImageElement
+    │       │   │   ├── HTMLInputElement
+    │       │   │   └── HTMLVideoElement
+    │       │   └── SVGElement
+    │       ├── Text
+    │       └── Comment
+    ├── XMLHttpRequest
+    ├── WebSocket
+    ├── Worker
+    ├── IntersectionObserver
+    ├── MutationObserver
+    ├── ResizeObserver
+    ├── FileReader
+    ├── Blob
+    ├── FormData
+    ├── URL
+    ├── URLSearchParams
+    ├── Headers
+    ├── Request
+    ├── Response
+    └── Promise
