@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <h1><center>web APIs and their super power</center></h1>
+    <h1><center>web APIs and their super powers</center></h1>
 
 
     <script>
@@ -30,13 +30,14 @@
         // either they come back to MicroTask Queue or MacroTaskQueue / Call back queue depends on what code it is 
         // setTimeout and setInterval goes into Macro task queue and Promises goes into  MicroTask Queue
 
-        const endPoint = "https://jsonplaceholder.typicode.com/todos/1";
+        const endPoint = "https://jsonplaceholder.typicode.com/todos/";
 
-        window.fetch(endPoint).then((response)=>{
+        let p = window.fetch(endPoint).then((response)=>{
+            console.log(response);
                 if(response.status === 200){
                     return response.json();
                 }else{
-                    throw new Error("HTTP error");
+                    throw new Error("HTTP error -leke jao be LOL");
                     
                 }
             }
@@ -45,27 +46,45 @@
                 console.log(element.title);
             });
 
-        });
+        }).catch(err => console.error(err + " faltu ka tension ho raha he dubey ji"));
 
 
+        console.log(p)
+
+        
         //-------- LEARNINGS ---------- ( can have grammatical mistakes !)
 
         // fetch ->  fetches the data from server and comes with status code, ok etc. with data as well  but that is not in readable formate
         // in first then block that's why it shows as ... but when we convert this data to json formate using response.json()
         // then that data got coverted into human redable json format and we get that data as parameter in 2nd .then block
         // now we can do whatever we want with this json data either display, log, filter , etc whatever
-
         
 
 
+        // now let's use async and await to do the same as well 
 
+        const url = "https://jsonplaceholder.typicode.com/todos/"
+        async function fetchData(url) {
+            try{
+                let res = await fetch(url);
+                let data = await res.json();
+                console.log(typeof(data));
+                data.forEach((element) => {
+                    console.log(element.title);
+                })
+            }catch(err){
+                console.error(err);
+            }
+        }
 
+        fetchData(url);
 
         // console.error("do not ignore this !");
         // console.log("You can ignore it ");
         // console.timeLog();
         // console.timeStamp();
         // console.time(3);
+        
     </script>
 </body>
 </html>
