@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1><center>Closure in JavaScript</center></h1>
+
+
+    <script>
+        function saturn(){
+            let a = 7;
+            function jupitor(){
+                let b = 6;
+                function mars(){
+                    let c = 10;
+                    function earth(){
+                        let d = 88;
+                        console.log(d+" "+c+" "+b+" "+a);
+
+                    }
+                    return earth;
+                }
+                return mars;
+            }
+            return jupitor;
+        }
+
+        saturn()()()(); // it calls earth function but that earth function is having access to all it's lexical scope where it was decleared earlier
+
+
+
+        function outer(){
+            let i = 0;
+            function inner(){
+                console.log(i);
+            }
+            function increment(){
+                i++;
+            }
+            return {inner, increment};
+        }
+
+        const {inner, increment} = outer();
+        inner();
+        increment();
+        inner();
+        
+// ---------------- LEARNINGS --------------------
+
+// outer() call #1 creates:
+//   ┌─────────┐
+//   │ i = 0   │ ← Box A
+//   └─────────┘
+//        ↑      ↑
+//    inner()  increment()
+
+// even after outer returns inner and increment function but they still points to the same memory address where i was located and
+// they have live access to that box even after got returned from outer function because garbage collector did not free/delete/collect that value
+// because inner and increment function still points to them so garbage collector consider it as alive and kept the i where it was earlier
+// unlike normal function gets destroyed completly after it's call and garbage collector collect all occupied memory but that is not the case here
+// in case of closure they have live access to their lexical scope where they were decleared earlier ( not wehre we call them ) 
+// and stays alive if anything points it called reference.
+
+
+
+// *************SOME MAJOR CONCEPT OF CLOSURE***************************
+
+// **Each function call creates a new closure like calling outer() creates a BOX A as closure same way in the next statement of anywhere later or before
+// we call again outer() then again it will create a brand new BOX A and both of these boxes are independent of each other
+
+
+// example here 
+
+        function outer2(){
+            let i = 0;
+            function inner2(){
+                console.log(i);
+            }
+            function increment2(){
+                i++;
+            }
+            return {inner2, increment2};
+        }
+
+        const counter1 = outer2();
+        
+
+        counter1.increment2();
+        counter1.increment2();
+
+        const counter2 = outer2();
+
+        counter2.increment2()
+
+        counter1.inner2(); // 2 Because it got incremented twice which is independent of counter2
+        counter2.inner2(); // 1 and counter2 got incremented only once so from 0 to 1 it becomes 1
+
+        // even after calling outer2() function for counter2 earlier we called two times increment function for counter1 
+        // and still when we call the counter2 later even after twice increment of counter1 where i became 2 but still in counter2
+        // we got i initial value as zero (0) what was assigned in function defination and decleration so it proves that 
+        // counter1 and counter2 are independent and they created thir own closure and all the varibles in their corresponding closure
+        // are initialized as what they were in the actual function defination regardless of what other closure did with their own closure box
+
+        
+
+
+
+        
+
+
+
+// -------------- YOU CAN READ FOR CLARITY ----------------------
+
+// Q) let creates a new i per loop iteration in a for loop, is it true?
+
+//  Yes, that is true. When you use the let keyword inside the initialization block of a JavaScript for loop,
+//  JavaScript creates a brand new variable binding for i on every single loop iteration.How It Works Behind the ScenesAccording to the official MDN JavaScript for loop specification, 
+// loops treat let declarations with a special mechanism:New Scope: For every iteration, a brand new block scope (lexical environment) is generated.Value Copying: 
+// JavaScript copies the value of i from the end of the previous iteration to initialize the new i for the current round.Unique Memory: Each iteration effectively has its own unique,
+//  isolated memory space for that variable.Why This Matters: let vs varThe unique behavior of let becomes obvious when handling asynchronous code or closures inside a loop, like a setTimeout function.
+// Using let (True Block Scope)Each callback remembers its own distinct instance of i.javascript
+// for (let i = 0; i < 3; i++) {
+//   setTimeout(() => console.log(i), 100); // Output after 100ms: 0, 1, 2
+// }
+// Use code with caution.Using var (Function Scope)var does not create a new variable per loop iteration. 
+// It registers a single variable for the entire function, overwriting the value until the loop finishes.javascript
+// for (var i = 0; i < 3; i++) {
+//   setTimeout(() => console.log(i), 100); // Output after 100ms: 3, 3, 3
+// }
+
+
+
+
+// ---------------- ANOTHER CONCEPT -----------------
+
+        let i = 1;
+        let j = 0;
+        let temp = null;
+        while(true){
+            if(j == 0){
+                temp = i;
+            }
+            j++;
+            console.log(temp === i)
+            if(j == 2) break;
+        }
+
+// A while loop does not create a new i every time. It works completely differently from a for loop.
+
+// The Crucial Difference: for vs whileThe special feature where a loop creates a fresh variable on every iteration only happens when
+// you declare the variable directly inside a loop's initialization block.1. Standard for loop with letjavascript
+// for (let i = 0; i < 3; i++) { ... }
+// Use code with caution.Behavior: The let i is declared inside the loop syntax. JavaScript explicitly tears down the old scope and copies the value into a brand-new i variable for each 
+// step.2. Standard while loop javascript 
+// let i = 0; // Declared OUTSIDE the loop
+// while (i < 3) { 
+//     i++; 
+// }
+// Use code with caution.Behavior: The while loop has no initialization block. It simply checks a condition.
+// It does not manage scope or recreate variables. It reuses the exact same variable i from the outside scope over and over.
+
+
+//***How to make a while loop behave like a for loop If you absolutely want a brand-new scope or variable inside a while loop, you must declare a new variable inside the loop's curly braces {}:javascript
+
+
+console.log("---------------------NOW it will be false-------------------------");
+
+let k = 1;
+let l = 0;
+
+while(true) {
+    let currentIterationValue = null; // Declaring a variable INSIDE the braces creates a new block-scope per iteration
+    if(l == 0){
+        let currentIterationValue = k; 
+    }
+
+    l++;
+    if(l == 2) break;
+    console.log(currentIterationValue == k); // false 
+}
+
+
+
+// Two more extra concept, need to be remembered.
+
+// 1)  IIFE to create new scope
+for (var i = 0; i < 3; i++) {
+    (function(j) { // j is a new var each time
+        setTimeout(() => console.log(j), 100); // 0, 1, 2
+    })(i);
+}
+
+
+// 2nd) Closures + memory leaks
+// If you hold onto a closure forever, the variables it closes over can’t be freed. which cause memory leak basically even after as per rule but need to be managed
+
+function bigData() {
+    const hugeArray = new Array(10000000).fill('*'); // big
+    return function smallFunc() {
+        console.log('hi');
+    }
+}
+
+const fn = bigData(); // hugeArray stays in memory even though smallFunc never uses it
+
+
+
+// ------------------------ THAT's IT  for Closure ----------------------
+
+
+
+    </script>
+    
+</body>
+</html>
