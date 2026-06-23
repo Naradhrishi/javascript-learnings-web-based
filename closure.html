@@ -12,7 +12,7 @@
     <script>
         function saturn(){
             let a = 7;
-            function jupitor(){
+            function jupiter(){
                 let b = 6;
                 function mars(){
                     let c = 10;
@@ -25,10 +25,10 @@
                 }
                 return mars;
             }
-            return jupitor;
+            return jupiter;
         }
 
-        saturn()()()(); // it calls earth function but that earth function is having access to all it's lexical scope where it was decleared earlier
+        saturn()()()(); // it calls earth function but that earth function is having access to all it's lexical scope where it was declared earlier
 
 
 
@@ -60,8 +60,8 @@
 // even after outer returns inner and increment function but they still points to the same memory address where i was located and
 // they have live access to that box even after got returned from outer function because garbage collector did not free/delete/collect that value
 // because inner and increment function still points to them so garbage collector consider it as alive and kept the i where it was earlier
-// unlike normal function gets destroyed completly after it's call and garbage collector collect all occupied memory but that is not the case here
-// in case of closure they have live access to their lexical scope where they were decleared earlier ( not wehre we call them ) 
+// unlike normal function gets destroyed completely after it's call and garbage collector collect all occupied memory but that is not the case here
+// in case of closure they have live access to their lexical scope where they were declared earlier ( not where we call them ) 
 // and stays alive if anything points it called reference.
 
 
@@ -100,9 +100,9 @@
 
         // even after calling outer2() function for counter2 earlier we called two times increment function for counter1 
         // and still when we call the counter2 later even after twice increment of counter1 where i became 2 but still in counter2
-        // we got i initial value as zero (0) what was assigned in function defination and decleration so it proves that 
-        // counter1 and counter2 are independent and they created thir own closure and all the varibles in their corresponding closure
-        // are initialized as what they were in the actual function defination regardless of what other closure did with their own closure box
+        // we got i initial value as zero (0) what was assigned in function definition and declaration so it proves that 
+        // counter1 and counter2 are independent and they created their own closure and all the variables in their corresponding closure
+        // are initialized as what they were in the actual function definition regardless of what other closure did with their own closure box
 
         
 

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1><center>Function Currying in JavaScript</center></h1>
+
+
+    <script>
+        
+        // Normal function 
+        function add(a,b,c){
+            return a+b+c;
+
+        }
+
+        // function currying
+        function addition(a){
+            return function addition1(b){
+                return function addition3(c){
+                    return a+b+c;
+
+                }
+            }
+        }
+
+        console.log(add(1,2,3));
+        const res = addition(1)(2)(3);
+        console.log(res);
+
+        // still  many concepts are yet to learn. DUE
+        
+
+    </script>
+</body>
+</html>
